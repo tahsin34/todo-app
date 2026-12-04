@@ -1,4 +1,3 @@
-
 import { fetchTodos } from "./api.js";
 import {
   showLoading,
@@ -16,17 +15,34 @@ function refresh() {
 }
 
 function handleToggle(id) {
-  todos = todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].id === id) {
+      todos[i].completed = !todos[i].completed;
+      break;
+    }
+  }
   refresh();
 }
 
 function handleDelete(id) {
-  todos = todos.filter((t) => t.id !== id);
+  const newTodos = [];
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].id !== id) {
+      newTodos.push(todos[i]);
+    }
+  }
+  todos = newTodos;
   refresh();
 }
 
 function handleAdd(title) {
-  todos = [{ id: nextId++, title, completed: false }, ...todos];
+  const newTodo = {
+    id: nextId,
+    title: title,
+    completed: false,
+  };
+  nextId = nextId + 1;
+  todos.unshift(newTodo);
   refresh();
 }
 
@@ -40,12 +56,15 @@ async function init() {
   }
 }
 
-const { form, input } = getFormElements();
-form.addEventListener("submit", (event) => {
+const elements = getFormElements();
+const form = elements.form;
+const input = elements.input;
+
+form.addEventListener("submit", function (event) {
   event.preventDefault();
   const title = input.value.trim();
 
-  if (!title) {
+  if (title === "") {
     showFormMessage("Please type a task title before adding.");
     return;
   }
