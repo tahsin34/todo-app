@@ -13,7 +13,6 @@ let nextId = 1000;
 function refresh() {
   renderTodos(todos, handleToggle, handleDelete);
 }
-
 function handleToggle(id) {
   for (let i = 0; i < todos.length; i++) {
     if (todos[i].id === id) {
@@ -23,7 +22,6 @@ function handleToggle(id) {
   }
   refresh();
 }
-
 function handleDelete(id) {
   const newTodos = [];
   for (let i = 0; i < todos.length; i++) {
@@ -34,7 +32,6 @@ function handleDelete(id) {
   todos = newTodos;
   refresh();
 }
-
 function handleAdd(title) {
   const newTodo = {
     id: nextId,
@@ -68,7 +65,6 @@ form.addEventListener("submit", function (event) {
     showFormMessage("Please type a task title before adding.");
     return;
   }
-
   showFormMessage("");
   handleAdd(title);
   input.value = "";

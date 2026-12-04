@@ -44,13 +44,8 @@
   background: transparent;
   padding: 10px 0;
   font-size: 15px;
-  color: #091540;
+  color: #1d3172;
 }
-
-.row input::placeholder {
-  color: #7692FF;
-}
-
 .row button {
   border: none;
   outline: none;
