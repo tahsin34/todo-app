@@ -50,7 +50,7 @@ async function init() {
   showLoading();
   try {
     todos = await fetchTodos();
-    refresh();
+    refresh(); 
   } catch (error) {
     showError("Could not load tasks. Please check your connection and try again.");
   }
