@@ -26,7 +26,6 @@
   color: #091540;
   margin-bottom: 20px;
 }
-
 .row {
   display: flex;
   align-items: center;
@@ -37,7 +36,6 @@
   border-radius: 30px;
   padding-left: 20px;
 }
-
 .row input {
   flex: 1;
   min-width: 0;
@@ -62,16 +60,16 @@
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
-  border-radius: 40px;
+  border-radius: 30px;
   transition: background 0.3s ease;
 }
 
 .row button:hover {
-  background: #091540;
+  background: #000000;
 }
 
 .form-message {
-  color: #c0392b;
+  color: #b61717;
   font-size: 13px;
   padding-left: 20px;
   margin-bottom: 10px;
@@ -79,36 +77,37 @@
 
 .count {
   color: #1B2CC1;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
+  padding-left: 20px;
 }
 
 .status {
   color: #555;
   font-size: 15px;
-  padding: 8px 0;
+  padding: 20px 0 0 20px;
 }
 
 .status.error {
-  color: #c0392b;
+  color: #b61717;
 }
 
 #todo-list li {
   list-style: none;
   font-size: 17px;
-  line-height: 28px;
+  line-height: 25px;
   padding: 12px 44px 12px 50px;
   color: #091540;
   user-select: none;
   cursor: pointer;
   position: relative;
-  border-radius: 8px;
+  border-radius: 50px;
   transition: background 0.2s ease;
 }
 
 #todo-list li:hover {
-  background: #f4f8fe;
+  background: #f4f7fe;
 }
 
 #todo-list li span {
@@ -128,12 +127,12 @@
 }
 
 #todo-list li.checked {
-  color: #7692FF;
+  color: #7b93f3;
   text-decoration: line-through;
 }
 
 #todo-list li.checked::before {
-  background: #1B2CC1;
+  background: #1b2ab0;
   border-color: #1B2CC1;
 }
 
