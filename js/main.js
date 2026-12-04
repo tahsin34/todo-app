@@ -9,7 +9,7 @@ import {
 } from "./ui.js";
 
 let todos = [];
-let nextId = 1000; // local ids for tasks added by the user
+let nextId = 1000;
 
 function refresh() {
   renderTodos(todos, handleToggle, handleDelete);
