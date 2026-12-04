@@ -1,18 +1,21 @@
-
 const listEl = document.getElementById("todo-list");
 const statusEl = document.getElementById("status");
 const countEl = document.getElementById("count");
 const formMessageEl = document.getElementById("form-message");
 
-function setStatus(message, isError = false) {
+function setStatus(message, isError) {
   statusEl.textContent = message;
-  statusEl.className = isError ? "status error" : "status";
+  if (isError) {
+    statusEl.className = "status error";
+  } else {
+    statusEl.className = "status";
+  }
 }
 
 export function showLoading() {
   listEl.innerHTML = "";
   countEl.textContent = "";
-  setStatus("Loading tasks...");
+  setStatus("Loading tasks...", false);
 }
 
 export function showError(message) {
@@ -28,20 +31,35 @@ export function showFormMessage(message) {
 export function renderTodos(todos, onToggle, onDelete) {
   listEl.innerHTML = "";
 
-  const done = todos.filter((t) => t.completed).length;
+  let done = 0;
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].completed) {
+      done = done + 1;
+    }
+  }
+
   countEl.textContent = done + " of " + todos.length + " completed";
 
   if (todos.length === 0) {
-    setStatus("No tasks yet. Add one above.");
+    setStatus("No tasks yet. Add one above.", false);
     return;
   }
 
-  setStatus("");
+  setStatus("", false);
 
-  todos.forEach((todo) => {
+  for (let i = 0; i < todos.length; i++) {
+    const todo = todos[i];
+
     const li = document.createElement("li");
-    li.className = todo.completed ? "checked" : "";
-    li.addEventListener("click", () => onToggle(todo.id));
+    if (todo.completed) {
+      li.className = "checked";
+    } else {
+      li.className = "";
+    }
+
+    li.addEventListener("click", function () {
+      onToggle(todo.id);
+    });
 
     const title = document.createElement("span");
     title.textContent = todo.title;
@@ -49,16 +67,18 @@ export function renderTodos(todos, onToggle, onDelete) {
     const del = document.createElement("button");
     del.type = "button";
     del.className = "delete";
-    del.textContent = "\u00d7";
+    del.textContent = "×";
     del.setAttribute("aria-label", "Delete task");
-    del.addEventListener("click", (event) => {
+
+    del.addEventListener("click", function (event) {
       event.stopPropagation();
       onDelete(todo.id);
     });
 
-    li.append(title, del);
+    li.appendChild(title);
+    li.appendChild(del);
     listEl.appendChild(li);
-  });
+  }
 }
 
 export function getFormElements() {
